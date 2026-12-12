@@ -25,7 +25,7 @@ class Producto {
       'categoria': categoria,
       'precio': precio,
       'stock': stock,
-      'unidad': unidad,
+      'unidad_medida': unidad,
       'activo': activo ? 1 : 0,
     };
   }
@@ -37,9 +37,8 @@ class Producto {
       categoria: map['categoria'] as String,
       precio: (map['precio'] as num).toDouble(),
       stock: map['stock'] as int,
-      unidad: map['unidad'] as String,
+      unidad: map['unidad_medida'] as String,
       activo: map['activo'] == 1,
     );
   }
 }
-

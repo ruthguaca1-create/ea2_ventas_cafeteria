@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/producto_provider.dart';
 import 'providers/venta_provider.dart';
+import 'screens/inicio_page.dart';
 
 void main() {
   runApp(
@@ -13,7 +14,7 @@ void main() {
           create: (_) => ProductoProvider()..cargarProductos(),
         ),
         ChangeNotifierProvider(
-          create: (_) => VentaProvider(),
+          create: (_) => VentaProvider()..cargarHistorial(),
         ),
       ],
       child: const MyApp(),
@@ -35,25 +36,7 @@ class MyApp extends StatelessWidget {
           seedColor: Colors.green,
         ),
       ),
-      home: const PantallaInicial(),
-    );
-  }
-}
-
-class PantallaInicial extends StatelessWidget {
-  const PantallaInicial({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cafetería SENA'),
-      ),
-      body: const Center(
-        child: Text(
-          'Providers configurados correctamente.',
-        ),
-      ),
+      home: const InicioPage(),
     );
   }
 }

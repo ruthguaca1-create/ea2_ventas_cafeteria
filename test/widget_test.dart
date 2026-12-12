@@ -1,30 +1,44 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:ea2_ventas_cafeteria/main.dart';
+import 'package:ea2_ventas_cafeteria/models/producto.dart';
+import 'package:ea2_ventas_cafeteria/models/venta.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Producto convierte sus datos correctamente', () {
+    final producto = Producto(
+      id: 1,
+      nombre: 'Café',
+      categoria: 'Bebidas',
+      precio: 2500,
+      stock: 10,
+      unidad: 'Unidad',
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final datos = producto.toMap();
+    final recuperado = Producto.fromMap(datos);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(recuperado.nombre, 'Café');
+    expect(recuperado.precio, 2500);
+    expect(recuperado.stock, 10);
+    expect(recuperado.activo, true);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('Venta convierte sus datos correctamente', () {
+    final venta = Venta(
+      id: 1,
+      productoId: 1,
+      cantidad: 2,
+      precioUnitario: 2500,
+      total: 5000,
+      metodoPago: 'Efectivo',
+      fecha: '2026-12-12',
+    );
+
+    final datos = venta.toMap();
+    final recuperada = Venta.fromMap(datos);
+
+    expect(recuperada.productoId, 1);
+    expect(recuperada.cantidad, 2);
+    expect(recuperada.total, 5000);
+    expect(recuperada.metodoPago, 'Efectivo');
   });
 }

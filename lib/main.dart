@@ -1,30 +1,59 @@
 
 import 'package:flutter/material.dart';
-import 'database/database_helper.dart';
+import 'package:provider/provider.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+import 'providers/producto_provider.dart';
+import 'providers/venta_provider.dart';
 
-  final db = await DatabaseHelper.instance.database;
-
-  final tablas = await db.rawQuery(
-    "SELECT name FROM sqlite_master WHERE type = 'table'",
-  );
-
+void main() {
   runApp(
-    MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Prueba de base de datos'),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => ProductoProvider()..cargarProductos(),
         ),
-        body: Center(
-          child: Text(
-            'Base de datos creada correctamente.\n'
-            'Tablas: ${tablas.map((t) => t['name']).join(', ')}',
-            textAlign: TextAlign.center,
-          ),
+        ChangeNotifierProvider(
+          create: (_) => VentaProvider(),
         ),
-      ),
+      ],
+      child: const MyApp(),
     ),
   );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Cafetería SENA',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+        ),
+      ),
+      home: const PantallaInicial(),
+    );
+  }
+}
+
+class PantallaInicial extends StatelessWidget {
+  const PantallaInicial({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Cafetería SENA'),
+      ),
+      body: const Center(
+        child: Text(
+          'Providers configurados correctamente.',
+        ),
+      ),
+    );
+  }
 }

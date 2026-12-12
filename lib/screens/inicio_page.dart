@@ -5,19 +5,25 @@ import 'package:provider/provider.dart';
 import '../providers/producto_provider.dart';
 import '../providers/venta_provider.dart';
 import '../widgets/tarjeta_resumen.dart';
+import 'productos_page.dart';
 
 class InicioPage extends StatelessWidget {
   const InicioPage({super.key});
 
-  void _abrirPantalla(BuildContext context, String titulo) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => PantallaDestino(titulo: titulo),
-      ),
-    );
-  }
+void _abrirPantalla(BuildContext context, String titulo) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) {
+        if (titulo == 'Productos') {
+          return const ProductosPage();
+        }
 
+        return PantallaDestino(titulo: titulo);
+      },
+    ),
+  );
+}
   @override
   Widget build(BuildContext context) {
     final productos = context.watch<ProductoProvider>();

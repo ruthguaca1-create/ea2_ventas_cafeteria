@@ -121,7 +121,17 @@ class DatabaseHelper {
       whereArgs: [id],
     );
   }
+// Desactivar un producto.
+static Future<void> desactivarProducto(int id) async {
+  final db = await instance.database;
 
+  await db.update(
+    'productos',
+    {'activo': 0},
+    where: 'id = ?',
+    whereArgs: [id],
+  );
+}
   // Consultar productos disponibles para vender.
   static Future<List<Producto>> obtenerProductosParaVenta() async {
     final db = await instance.database;

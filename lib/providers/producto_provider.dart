@@ -15,18 +15,20 @@ class ProductoProvider extends ChangeNotifier {
       _productos.where((p) => p.activo).length;
 
   int get conStockBajo =>
-      _productos.where((p) => p.stock <= 5).length;
+      _productos.where((p) => p.activo && p.stock <= 5).length;
 
   Future<void> cargarProductos({String filtro = ''}) async {
     _cargando = true;
     notifyListeners();
 
-    _productos = await DatabaseHelper.obtenerProductos(
-      filtro: filtro,
-    );
-
-    _cargando = false;
-    notifyListeners();
+    try {
+      _productos = await DatabaseHelper.obtenerProductos(
+        filtro: filtro,
+      );
+    } finally {
+      _cargando = false;
+      notifyListeners();
+    }
   }
 
   Future<void> agregarProducto(Producto producto) async {
@@ -50,6 +52,11 @@ class ProductoProvider extends ChangeNotifier {
     }
 
     await DatabaseHelper.eliminarProducto(id);
+    await cargarProductos();
+  }
+
+  Future<void> desactivarProducto(int id) async {
+    await DatabaseHelper.desactivarProducto(id);
     await cargarProductos();
   }
 }

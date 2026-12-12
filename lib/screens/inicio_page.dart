@@ -6,6 +6,8 @@ import '../providers/producto_provider.dart';
 import '../providers/venta_provider.dart';
 import '../widgets/tarjeta_resumen.dart';
 import 'productos_page.dart';
+import 'registrar_venta_page.dart';
+import 'historial_ventas_page.dart';
 
 class InicioPage extends StatelessWidget {
   const InicioPage({super.key});
@@ -15,10 +17,16 @@ void _abrirPantalla(BuildContext context, String titulo) {
     context,
     MaterialPageRoute(
       builder: (context) {
-        if (titulo == 'Productos') {
-          return const ProductosPage();
-        }
+      if (titulo == 'Productos') {
+  return const ProductosPage();
+}
 
+if (titulo == 'Registrar venta') {
+  return const RegistrarVentaPage();
+}
+if (titulo == 'Historial de ventas') {
+  return const HistorialVentasPage();
+}
         return PantallaDestino(titulo: titulo);
       },
     ),

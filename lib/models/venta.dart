@@ -25,7 +25,7 @@ class Venta {
       'cantidad': cantidad,
       'precio_unitario': precioUnitario,
       'total': total,
-      'metodo_pago': metodoPago,
+      'medio_pago': metodoPago,
       'fecha': fecha,
     };
   }
@@ -35,10 +35,9 @@ class Venta {
       id: map['id'] as int?,
       productoId: map['producto_id'] as int,
       cantidad: map['cantidad'] as int,
-      precioUnitario:
-          (map['precio_unitario'] as num).toDouble(),
+      precioUnitario: (map['precio_unitario'] as num).toDouble(),
       total: (map['total'] as num).toDouble(),
-      metodoPago: map['metodo_pago'] as String,
+      metodoPago: map['medio_pago'] as String,
       fecha: map['fecha'] as String,
     );
   }
